@@ -1,30 +1,30 @@
 "use client"
 
-import { Home, Key, Shield } from "lucide-react"
+import { Cloud, Code2, Sparkles } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 
 const services = [
   {
-    icon: Home,
-    title: "Product-minded delivery",
+    icon: Code2,
+    title: "Full-Stack Web Development",
     description:
-      "End-to-end MERN features: from Mongo schemas and Express routes to polished React screens your team can iterate on.",
+      "Building scalable, high-performance web applications using modern frameworks like Next.js, React, and Node.js. Focused on clean code and exceptional user experience.",
   },
   {
-    icon: Key,
-    title: "Auth, roles, and safety",
+    icon: Cloud,
+    title: "Cloud Architecture & DevOps",
     description:
-      "JWT sessions, role-based access, validation, and guarded APIs so data stays consistent between client and server.",
+      "Designing robust cloud infrastructures on AWS/GCP. Implementing CI/CD pipelines, Docker orchestration, and automated scaling for production-grade reliability.",
   },
   {
-    icon: Shield,
-    title: "Observable and stable",
+    icon: Sparkles,
+    title: "AI Integration & Automation",
     description:
-      "Basics done right: error handling, logging, indexes where they matter, and UI states that respect slow networks.",
+      "Leveraging LLMs and Generative AI to build smart features. Automating complex workflows and integrating AI assistants into existing products.",
   },
 ]
 
-function AnimatedIcon({ Icon, delay = 0 }: { Icon: any; delay?: number }) {
+function AnimatedIcon({ Icon }: { Icon: any }) {
   const [isVisible, setIsVisible] = useState(false)
   const iconRef = useRef<HTMLDivElement>(null)
 
@@ -60,26 +60,6 @@ function AnimatedIcon({ Icon, delay = 0 }: { Icon: any; delay?: number }) {
 }
 
 export function ServicesSection() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.2 },
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
   return (
     <section id="how-it-works" className="py-32 px-6 pb-24 relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 flex justify-center pointer-events-none z-[6] select-none">
@@ -109,59 +89,18 @@ export function ServicesSection() {
       `}</style>
 
       <div className="max-w-7xl mx-auto relative z-10 md:mt-10 lg:mt-14 xl:mt-20">
-        <div ref={sectionRef} className="relative z-10 px-6 lg:px-8 py-16 lg:py-10 mb-32 overflow-hidden rounded-3xl">
-          {/* Background image that spans full width */}
-          <div className="absolute inset-0 w-full h-full">
-            <img
-              src="/images/7aecbceb-cbd3-4cbd-901c-dd0125d41525.png"
-              alt="Developer workspace"
-              className={`w-full h-full object-cover transition-transform duration-1000 ease-out ${
-                isVisible ? "scale-100" : "scale-110"
-              }`}
-            />
-            {/* Overlay for better text readability */}
-            <div className="absolute inset-0 bg-black/20" />
-          </div>
-
-          {/* Text content on top */}
-          <div className="relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="order-1 lg:order-2">
-              <p className="text-sm uppercase tracking-[0.2em] text-white/80 font-medium mb-4">Hello, I&apos;m Kartik</p>
-              <h2 className="font-sans md:text-4xl lg:text-5xl font-medium text-white text-balance mb-8 text-5xl">
-                One year shipping MERN apps with product teams
-              </h2>
-              <div className="space-y-6 text-white/90 leading-relaxed">
-                <p>
-                  I&apos;m a software developer focused on MongoDB, Express, React, and Node. Lately I&apos;ve been building
-                  customer-facing dashboards, internal tools, and APIs — working with designers, PMs, and other engineers in
-                  TypeScript-first codebases.
-                </p>
-                <p>
-                  I care about clear contracts between layers, predictable UI states, and incremental delivery. If you need
-                  someone who can own a slice of the stack from schema to screen, I&apos;m a strong fit.
-                </p>
-              </div>
-              <div className="mt-10"></div>
-            </div>
-          </div>
-        </div>
-
         <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-normal mb-6 text-balance font-serif">How I work with teams</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Same rigor across the stack — data modeling, API design, React composition, and the operational details that
-            keep releases boring in the best way.
-          </p>
+          <h2 className="text-4xl md:text-5xl font-normal mb-6 text-balance font-serif">My Core Expertise</h2>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <div
-              key={index}
+              key={service.title}
               className="group p-8 rounded-3xl hover:bg-zinc-50 transition-colors duration-300 text-center"
             >
               <div className="mb-6 flex justify-center">
-                <AnimatedIcon Icon={service.icon} delay={index * 0.2} />
+                <AnimatedIcon Icon={service.icon} />
               </div>
               <h3 className="text-xl font-medium mb-3 text-foreground">{service.title}</h3>
               <p className="text-muted-foreground leading-relaxed text-sm">{service.description}</p>

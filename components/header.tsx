@@ -72,8 +72,8 @@ export function Header() {
               About
             </a>
             <a
-              href="#features"
-              onClick={(e) => handleSmoothScroll(e, "features")}
+              href="#skills"
+              onClick={(e) => handleSmoothScroll(e, "skills")}
               className={`text-sm transition-colors cursor-pointer ${
                 isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
               }`}
@@ -166,8 +166,8 @@ export function Header() {
               About
             </a>
             <a
-              href="#features"
-              onClick={(e) => handleSmoothScroll(e, "features")}
+              href="#skills"
+              onClick={(e) => handleSmoothScroll(e, "skills")}
               className={`transition-colors cursor-pointer ${
                 isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
               }`}

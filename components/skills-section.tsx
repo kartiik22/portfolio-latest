@@ -1,0 +1,70 @@
+"use client"
+
+import Marquee from "react-fast-marquee"
+
+const SKILL_ROW_TOP = [
+  { name: "Express", icon: "/icons/express.svg" },
+  { name: "React", icon: "/icons/react.svg" },
+  { name: "Node.js", icon: "/icons/nodedotjs.svg" },
+  { name: "FastAPI", icon: "/icons/fastapi.svg" },
+  { name: "React Native", icon: "/icons/react.svg" },
+  { name: "NestJS", icon: "/icons/nestjs.svg" },
+  { name: "Next.js", icon: "/icons/nextdotjs.svg" },
+] as const
+
+const SKILL_ROW_BOTTOM = [
+  { name: "AWS", icon: "/icons/amazonwebservices.svg" },
+  { name: "Docker", icon: "/icons/docker.svg" },
+  { name: "Kubernetes", icon: "/icons/kubernetes.svg" },
+  { name: "LangChain", icon: "/icons/langchain.svg" },
+  { name: "Postgres", icon: "/icons/postgresql.svg" },
+  { name: "MongoDB", icon: "/icons/mongodb.svg" },
+] as const
+
+function SkillLogo({ name, icon }: { name: string; icon: string }) {
+  return (
+    <div className="mx-8 flex shrink-0 flex-col items-center gap-2">
+      <img src={icon} alt={name} className="h-12 w-12 object-contain opacity-80 grayscale" />
+      <span className="text-[11px] uppercase tracking-wider text-muted-foreground">{name}</span>
+    </div>
+  )
+}
+
+function SkillMarquee({
+  items,
+  direction,
+  speed,
+}: {
+  items: readonly { name: string; icon: string }[]
+  direction: "left" | "right"
+  speed: number
+}) {
+  return (
+    <div className="relative overflow-hidden py-6">
+      <Marquee pauseOnHover autoFill speed={speed} direction={direction}>
+        {items.map((skill) => (
+          <SkillLogo key={skill.name} name={skill.name} icon={skill.icon} />
+        ))}
+      </Marquee>
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-background" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-background" />
+    </div>
+  )
+}
+
+export function SkillsSection() {
+  return (
+    <section id="skills" className="relative overflow-hidden py-32 px-6 pb-24">
+      <div className="absolute top-0 left-0 right-0 flex justify-center pointer-events-none z-[6] select-none">
+        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-black whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
+          SKILLS
+        </span>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl space-y-10 md:mt-10 lg:mt-14 xl:mt-20">
+        <SkillMarquee items={SKILL_ROW_TOP} direction="right" speed={40} />
+        <SkillMarquee items={SKILL_ROW_BOTTOM} direction="left" speed={30} />
+      </div>
+    </section>
+  )
+}

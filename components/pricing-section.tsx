@@ -1,145 +1,97 @@
 "use client"
 
-import { useRef, useEffect, useState } from "react"
-import { PropertyBookingCard } from "./property-booking-card"
+import { ExternalLink, Github } from "lucide-react"
 
-const properties = [
+const projects = [
   {
-    propertyName: "Operations command center",
-    location: "Full-stack · MERN",
-    duration: "Ongoing enhancements",
-    availableDate: "Production",
-    image: "/images/property-beach-villa.jpg",
-    pricePerNight: 10,
-    currency: "",
-    propertyType: "Internal tool",
-    features: ["Role-aware views", "Mongo aggregations", "Socket freshness"],
-    amenities: ["Express", "React 18", "Atlas"],
-    rating: 4.9,
+    title: "Inter NIT Scoreboard",
+    description:
+      "A real-time platform built for the All India Inter-NIT Sports Event, showcasing live scores, points tables, and embedded YouTube live streams. The portal successfully handled 5K+ visitors, 10K+ total page views, and over 30K+ requests during the event.",
+    stack: ["MERN", "Google Sheet", "Redis", "Vercel"],
+    image: "/images/projects/scoreboard.jpg",
+    github: "#",
+    live: "#",
   },
   {
-    propertyName: "Customer billing portal",
-    location: "Full-stack · MERN",
-    duration: "Quarterly releases",
-    availableDate: "Live with Stripe",
-    image: "/images/property-mountain-cabin.jpg",
-    pricePerNight: 8,
-    currency: "",
-    propertyType: "Customer app",
-    features: ["Invoice timelines", "PDF exports", "Audit trail"],
-    amenities: ["Node workers", "JWT", "Jest"],
-    rating: 4.8,
+    title: "CyberShield",
+    description:
+      "1st-place finisher @ Google Developers Club Ranchi hackathon. Drop any website URL and get an instant security score (0-10) plus a detailed vulnerability report. Stack: Python (Flask) scanner + React dashboard.",
+    stack: ["Python", "Flask", "React", "OWASP ZAP", "Chart.js"],
+    image: "/images/projects/cybershield.jpg",
+    github: "#",
+    live: "#",
   },
   {
-    propertyName: "Logistics tracker",
-    location: "Full-stack · MERN",
-    duration: "6-week MVP",
-    availableDate: "Pilot customers",
-    image: "/images/property-city-loft.jpg",
-    pricePerNight: 6,
-    currency: "",
-    propertyType: "Field ops",
-    features: ["Map overlays", "Offline-tolerant UI", "Geo queries"],
-    amenities: ["Mongo indexes", "Mapbox", "Zod"],
-    rating: 4.7,
-  },
-  {
-    propertyName: "Partner integrations hub",
-    location: "Full-stack · MERN",
-    duration: "API program",
-    availableDate: "Versioned REST",
-    image: "/images/property-tuscan-estate.jpg",
-    pricePerNight: 12,
-    currency: "",
-    propertyType: "Integrations",
-    features: ["Idempotent webhooks", "Per-tenant keys", "Rate limits"],
-    amenities: ["Express", "BullMQ", "OpenAPI"],
-    rating: 4.9,
-  },
-  {
-    propertyName: "HR onboarding wizard",
-    location: "Full-stack · MERN",
-    duration: "Sprint batches",
-    availableDate: "Global rollout",
-    image: "/images/property-tropical-bungalow.jpg",
-    pricePerNight: 7,
-    currency: "",
-    propertyType: "Workflow",
-    features: ["Multi-step forms", "Doc uploads", "Task automation"],
-    amenities: ["React Hook Form", "S3", "SES"],
-    rating: 4.8,
-  },
-  {
-    propertyName: "Insights & experimentation",
-    location: "Full-stack · MERN",
-    duration: "Always-on iteration",
-    availableDate: "Feature flagged",
-    image: "/images/property-lakefront-modern.jpg",
-    pricePerNight: 9,
-    currency: "",
-    propertyType: "Data product",
-    features: ["Funnel reporting", "CSV snapshots", "Saved segments"],
-    amenities: ["Recharts", "Redis cache", "Segment events"],
-    rating: 4.9,
+    title: "Real-time Face Fatigue Detection",
+    description:
+      "A computer vision-based system that detects driver/user fatigue in real-time using facial landmark analysis.",
+    stack: ["Python", "OpenCV", "MediaPipe"],
+    image: "/images/projects/fatigue.jpg",
+    github: "#",
+    live: "#",
   },
 ]
 
 export function PricingSection() {
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const [isHovered, setIsHovered] = useState(false)
-  const positionRef = useRef(0)
-  const animationRef = useRef<number | undefined>(undefined)
-
-  const duplicatedProperties = [...properties, ...properties, ...properties]
-
-  useEffect(() => {
-    const scrollContainer = scrollRef.current
-    if (!scrollContainer) return
-
-    const speed = isHovered ? 0.3 : 1 // Slow down on hover instead of changing animation duration
-    let lastTime = performance.now()
-
-    const animate = (currentTime: number) => {
-      const deltaTime = currentTime - lastTime
-      lastTime = currentTime
-
-      positionRef.current += speed * (deltaTime / 16)
-
-      const totalWidth = scrollContainer.scrollWidth / 3
-
-      if (positionRef.current >= totalWidth) {
-        positionRef.current = 0
-      }
-
-      scrollContainer.style.transform = `translateX(-${positionRef.current}px)`
-      animationRef.current = requestAnimationFrame(animate)
-    }
-
-    animationRef.current = requestAnimationFrame(animate)
-
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current)
-      }
-    }
-  }, [isHovered])
-
   return (
-    <section id="pricing" className="relative py-32 overflow-hidden">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 text-center mb-20">
-        <h2 className="text-4xl md:text-5xl font-normal mb-6 text-balance font-serif">Selected build logs</h2>
-        <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          A selection of initiatives I&apos;ve led or co-led — grounded in MongoDB, Express, React, and Node, with real traffic
-          and real users.
-        </p>
+    <section id="pricing" className="relative overflow-hidden py-32 px-6">
+      <div className="absolute top-0 left-0 right-0 flex justify-center pointer-events-none z-[6] select-none">
+        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-black whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
+          PROJECT
+        </span>
       </div>
 
-      <div className="relative z-10 w-full" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
-        <div ref={scrollRef} className="flex gap-6" style={{ width: "fit-content" }}>
-          {duplicatedProperties.map((property, index) => (
-            <div key={index} className="flex-shrink-0 w-[85vw] sm:w-[60vw] lg:w-[400px]">
-              <PropertyBookingCard {...property} onBook={() => console.log(`Booking ${property.propertyName}`)} />
-            </div>
+      <div className="relative z-10 mx-auto max-w-7xl md:mt-10 lg:mt-14 xl:mt-20">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <article
+              key={project.title}
+              className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-colors duration-300 hover:bg-zinc-50"
+            >
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-8">
+              <div className="mb-6 flex items-start justify-between gap-3">
+                <h3 className="text-xl font-medium text-foreground">{project.title}</h3>
+                <div className="flex shrink-0 items-center gap-2">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.title} GitHub`}
+                    className="rounded-full border border-border p-2 text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <Github className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.title} live site`}
+                    className="rounded-full border border-border p-2 text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+              <p className="mb-6 flex-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+              <div className="flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-border bg-muted/60 px-3 py-1 text-[11px] uppercase tracking-wider text-muted-foreground"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              </div>
+            </article>
           ))}
         </div>
       </div>

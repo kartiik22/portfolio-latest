@@ -5,7 +5,7 @@ import Image from "next/image"
 const footerLinks = {
   product: [
     { label: "Projects", href: "#pricing" },
-    { label: "Skills", href: "#features" },
+    { label: "Skills", href: "#skills" },
     { label: "About", href: "#how-it-works" },
     { label: "Résumé", href: "#" },
   ],
