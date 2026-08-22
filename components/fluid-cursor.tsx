@@ -61,7 +61,7 @@ export default function FluidCursor() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-[5]"
+      className="pointer-events-none fixed inset-0 z-[40] opacity-70"
       aria-hidden
     >
       <canvas id="fluid" className="block h-full w-full min-h-[100dvh] min-w-full" />

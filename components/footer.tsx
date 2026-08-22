@@ -10,7 +10,7 @@ function GitHubIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="relative z-20 border-t border-border bg-background px-6 py-10">
+    <footer className="relative z-[45] border-t border-border px-6 py-10">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 sm:flex-row">
         <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Kartik</p>
         <div className="flex items-center gap-4">

@@ -54,14 +54,14 @@ function openComposeMail() {
 
 export function ContactSection() {
   return (
-    <section id="contact" className="relative z-20 overflow-hidden bg-background py-32 px-6">
-      <div className="absolute top-0 left-0 right-0 flex justify-center pointer-events-none z-[6] select-none">
+    <section id="contact" className="relative overflow-hidden py-32 px-6">
+      <div className="pointer-events-none absolute top-0 left-0 right-0 z-[45] flex justify-center select-none">
         <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-foreground whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
           CONTACT
         </span>
       </div>
 
-      <div className="relative z-30 mx-auto max-w-3xl text-center md:mt-10 lg:mt-14 xl:mt-20">
+      <div className="relative z-[45] mx-auto max-w-3xl text-center md:mt-10 lg:mt-14 xl:mt-20">
         <h2 className="mb-4 text-balance font-serif text-4xl font-normal md:text-5xl">Let&apos;s work together</h2>
         <p className="mx-auto mb-12 max-w-xl text-muted-foreground leading-relaxed">
           Open to full-time roles with product teams that value clear code, calm delivery, and ownership from schema to
@@ -101,7 +101,7 @@ export function ContactSection() {
         <button
           type="button"
           onClick={openComposeMail}
-          className="relative z-30 inline-flex cursor-pointer items-center gap-0 overflow-hidden rounded-full border border-zinc-300 bg-foreground pl-6 pr-1.5 py-1.5 text-background transition-all duration-300 group"
+          className="relative z-[45] inline-flex cursor-pointer items-center gap-0 overflow-hidden rounded-full border border-zinc-300 bg-foreground pl-6 pr-1.5 py-1.5 text-background transition-all duration-300 group"
         >
           <span className="pr-4 text-sm uppercase tracking-wider">Get in touch</span>
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-background">

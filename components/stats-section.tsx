@@ -76,7 +76,7 @@ export function StatsSection() {
         className="pointer-events-none absolute inset-0 z-0 bg-background"
         aria-hidden
       />
-      <div className="relative z-10 max-w-4xl mx-auto">
+      <div className="relative z-[45] max-w-4xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
           <div
             className={`text-center transition-all duration-1000 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}

@@ -35,13 +35,13 @@ const projects = [
 export function PricingSection() {
   return (
     <section id="pricing" className="relative overflow-hidden py-32 px-6">
-      <div className="absolute top-0 left-0 right-0 flex justify-center pointer-events-none z-[6] select-none">
+      <div className="pointer-events-none absolute top-0 left-0 right-0 z-[45] flex justify-center select-none">
         <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-foreground whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
           PROJECTS
         </span>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl md:mt-10 lg:mt-14 xl:mt-20">
+      <div className="relative z-[45] mx-auto max-w-7xl md:mt-10 lg:mt-14 xl:mt-20">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <article

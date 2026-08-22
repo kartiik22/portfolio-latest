@@ -91,7 +91,7 @@ export function HeroSection() {
         aria-hidden
       />
 
-      <div className="max-w-7xl mx-auto w-full relative z-10">
+      <div className="max-w-7xl mx-auto w-full relative z-[45]">
         <div className="text-center mb-12">
           <div
             className={`transition-all duration-1000 delay-[800ms] ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"}`}
@@ -116,7 +116,7 @@ export function HeroSection() {
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[400px]"
               }`}
             >
-              <img src="/images/iphone-frame.png" alt="Portfolio app preview" className="w-full h-auto relative z-10" />
+              <img src="/images/iphone-frame.png" alt="Portfolio app preview" className="relative z-[45] h-auto w-full" />
             </div>
           </div>
         </div>
