@@ -1252,7 +1252,7 @@ let accentPalette: RGBColor[] = [];
         updatePointerMoveData(pointer, posX, posY, pointer.color);
       }
     },
-    false
+    { passive: true }
   );
 
   window.addEventListener("touchend", (e) => {
@@ -1263,6 +1263,40 @@ let accentPalette: RGBColor[] = [];
       updatePointerUpData(pointer);
     }
   });
+
+  window.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.pointerType === "mouse") return;
+      const pointer = pointers[0];
+      const posX = scaleByPixelRatio(e.clientX);
+      const posY = scaleByPixelRatio(e.clientY);
+      updatePointerDownData(pointer, e.pointerId, posX, posY);
+      clickSplat(pointer);
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      if (e.pointerType === "mouse") return;
+      const pointer = pointers[0];
+      const posX = scaleByPixelRatio(e.clientX);
+      const posY = scaleByPixelRatio(e.clientY);
+      updatePointerMoveData(pointer, posX, posY, pointer.color);
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "pointerup",
+    (e) => {
+      if (e.pointerType === "mouse") return;
+      updatePointerUpData(pointers[0]);
+    },
+    { passive: true }
+  );
 
   function updatePointerDownData(pointer, id, posX, posY) {
     pointer.id = id;

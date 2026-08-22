@@ -13,25 +13,17 @@ export default function FluidCursor() {
   }, [])
 
   useEffect(() => {
-    const mqFine = window.matchMedia("(pointer: fine)")
     const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
 
     function update() {
-      const hasPointer = mqFine.matches
-      const wideEnough = window.innerWidth >= 640
-      const prefersReducedMotion = mqMotion.matches
-      setShouldRender(hasPointer && wideEnough && !prefersReducedMotion)
+      setShouldRender(!mqMotion.matches)
     }
 
     update()
-    mqFine.addEventListener("change", update)
     mqMotion.addEventListener("change", update)
-    window.addEventListener("resize", update)
 
     return () => {
-      mqFine.removeEventListener("change", update)
       mqMotion.removeEventListener("change", update)
-      window.removeEventListener("resize", update)
     }
   }, [])
 
