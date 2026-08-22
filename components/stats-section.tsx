@@ -1,6 +1,20 @@
 "use client"
 import { useEffect, useState } from "react"
 
+const TECH_STACK = [
+  { name: "Express", icon: "/icons/express.svg" },
+  { name: "NestJS", icon: "/icons/nestjs.svg" },
+  { name: "React", icon: "/icons/react.svg" },
+  { name: "React Native", icon: "/icons/react.svg" },
+  { name: "FastAPI", icon: "/icons/fastapi.svg" },
+  { name: "MongoDB", icon: "/icons/mongodb.svg" },
+  { name: "Postgres", icon: "/icons/postgresql.svg" },
+  { name: "Docker", icon: "/icons/docker.svg" },
+  { name: "Kubernetes", icon: "/icons/kubernetes.svg" },
+  { name: "AWS", icon: "/icons/amazonwebservices.svg" },
+  { name: "LangChain", icon: "/icons/langchain.svg" },
+] as const
+
 function useCountUp(end: number, duration = 2000, suffix = "") {
   const [count, setCount] = useState(0)
   const [hasStarted, setHasStarted] = useState(false)
@@ -84,6 +98,20 @@ export function StatsSection() {
             <p className="font-light text-foreground mb-2 text-6xl md:text-7xl leading-none">{users.value}</p>
             <p className="text-xs text-muted-foreground uppercase tracking-wider">Apps & tools shipped</p>
           </div>
+        </div>
+
+        <div
+          className={`mt-16 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 transition-all duration-1000 delay-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+        >
+          {TECH_STACK.map((tech) => (
+            <span
+              key={tech.name}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs text-muted-foreground uppercase tracking-wider"
+            >
+              <img src={tech.icon} alt="" width={16} height={16} className="h-4 w-4 shrink-0 object-contain" />
+              {tech.name}
+            </span>
+          ))}
         </div>
       </div>
     </section>

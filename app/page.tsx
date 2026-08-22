@@ -5,8 +5,7 @@ import { StatsSection } from "@/components/stats-section"
 import { ServicesSection } from "@/components/services-section"
 import { SkillsSection } from "@/components/skills-section"
 import { PricingSection } from "@/components/pricing-section"
-import { TestimonialsSection } from "@/components/testimonials-section"
-import { FAQSection } from "@/components/faq-section"
+import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
 
 export default function Home() {
@@ -23,8 +22,7 @@ export default function Home() {
       <ServicesSection />
       <SkillsSection />
       <PricingSection />
-      <TestimonialsSection />
-      <FAQSection />
+      <ContactSection />
       <Footer />
     </main>
   )
