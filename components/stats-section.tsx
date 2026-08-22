@@ -101,14 +101,20 @@ export function StatsSection() {
         </div>
 
         <div
-          className={`mt-16 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 transition-all duration-1000 delay-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+          className={`mt-10 flex flex-wrap items-center justify-center gap-1.5 px-1 sm:mt-16 sm:gap-3 transition-all duration-1000 delay-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
           {TECH_STACK.map((tech) => (
             <span
               key={tech.name}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs text-muted-foreground uppercase tracking-wider"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2 py-1 text-[9px] uppercase tracking-wider text-muted-foreground sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs"
             >
-              <img src={tech.icon} alt="" width={16} height={16} className="h-4 w-4 shrink-0 object-contain" />
+              <img
+                src={tech.icon}
+                alt=""
+                width={14}
+                height={14}
+                className="h-3 w-3 shrink-0 object-contain sm:h-4 sm:w-4"
+              />
               {tech.name}
             </span>
           ))}

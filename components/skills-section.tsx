@@ -23,9 +23,13 @@ const SKILL_ROW_BOTTOM = [
 
 function SkillLogo({ name, icon }: { name: string; icon: string }) {
   return (
-    <div className="mx-8 flex shrink-0 flex-col items-center gap-2">
-      <img src={icon} alt={name} className="h-12 w-12 object-contain opacity-80 grayscale" />
-      <span className="text-[11px] uppercase tracking-wider text-muted-foreground">{name}</span>
+    <div className="mx-4 flex shrink-0 flex-col items-center gap-1 sm:mx-8 sm:gap-2">
+      <img
+        src={icon}
+        alt={name}
+        className="h-8 w-8 object-contain opacity-80 grayscale sm:h-12 sm:w-12"
+      />
+      <span className="text-[9px] uppercase tracking-wider text-muted-foreground sm:text-[11px]">{name}</span>
     </div>
   )
 }
@@ -40,7 +44,7 @@ function SkillMarquee({
   speed: number
 }) {
   return (
-    <div className="relative overflow-hidden py-6">
+    <div className="relative overflow-hidden py-2 sm:py-6">
       <Marquee pauseOnHover autoFill speed={speed} direction={direction}>
         {items.map((skill) => (
           <SkillLogo key={skill.name} name={skill.name} icon={skill.icon} />
@@ -54,14 +58,14 @@ function SkillMarquee({
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="relative overflow-hidden py-32 px-6 pb-24">
+    <section id="skills" className="relative overflow-hidden py-20 px-4 pb-16 sm:py-32 sm:px-6 sm:pb-24">
       <div className="absolute top-0 left-0 right-0 flex justify-center pointer-events-none z-[6] select-none">
         <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-black whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
           SKILLS
         </span>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl space-y-10 md:mt-10 lg:mt-14 xl:mt-20">
+      <div className="relative z-10 mx-auto max-w-7xl space-y-4 sm:space-y-10 md:mt-10 lg:mt-14 xl:mt-20">
         <SkillMarquee items={SKILL_ROW_TOP} direction="right" speed={40} />
         <SkillMarquee items={SKILL_ROW_BOTTOM} direction="left" speed={30} />
       </div>
