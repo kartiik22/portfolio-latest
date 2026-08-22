@@ -70,7 +70,7 @@ export function ContactSection() {
 
         <div className="mb-12 flex items-start justify-center gap-10 sm:gap-14">
           <a
-            href="#"
+            href="https://github.com/kartiik22"
             target="_blank"
             rel="noreferrer"
             className="flex flex-col items-center gap-3 text-foreground transition-opacity hover:opacity-70"
@@ -79,7 +79,7 @@ export function ContactSection() {
             <span className="text-xs uppercase tracking-wider text-muted-foreground">GitHub</span>
           </a>
           <a
-            href="#"
+            href="https://www.linkedin.com/in/kartik-k-0b4892321/"
             target="_blank"
             rel="noreferrer"
             className="flex flex-col items-center gap-3 text-foreground transition-opacity hover:opacity-70"
@@ -88,7 +88,7 @@ export function ContactSection() {
             <span className="text-xs uppercase tracking-wider text-muted-foreground">LinkedIn</span>
           </a>
           <a
-            href="/resume.pdf"
+            href="https://drive.google.com/file/d/1_2lkFnUDnCtj99ta6lpfkLbKC0vc3Njv/view?usp=drive_link"
             target="_blank"
             rel="noreferrer"
             className="flex flex-col items-center gap-3 text-foreground transition-opacity hover:opacity-70"

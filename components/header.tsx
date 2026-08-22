@@ -92,7 +92,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <a
-              href="#"
+              href="https://github.com/kartiik22"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -101,7 +101,7 @@ export function Header() {
               <GitHubIcon className="h-5 w-5" />
             </a>
             <a
-              href="#"
+              href="https://www.linkedin.com/in/kartik-k-0b4892321/"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -110,7 +110,7 @@ export function Header() {
               <LinkedInIcon className="h-5 w-5" />
             </a>
             <a
-              href="/resume.pdf"
+              href="https://drive.google.com/file/d/1_2lkFnUDnCtj99ta6lpfkLbKC0vc3Njv/view?usp=drive_link"
               target="_blank"
               rel="noreferrer"
               className="relative hidden items-center overflow-hidden rounded-full border border-border py-1 pl-5 pr-1 transition-all duration-300 group md:flex"
