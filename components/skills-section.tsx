@@ -27,7 +27,7 @@ function SkillLogo({ name, icon }: { name: string; icon: string }) {
       <img
         src={icon}
         alt={name}
-        className="h-8 w-8 object-contain opacity-80 grayscale sm:h-12 sm:w-12"
+        className="h-8 w-8 object-contain opacity-80 grayscale sm:h-12 sm:w-12 dark:invert"
       />
       <span className="text-[9px] uppercase tracking-wider text-muted-foreground sm:text-[11px]">{name}</span>
     </div>
@@ -60,7 +60,7 @@ export function SkillsSection() {
   return (
     <section id="skills" className="relative overflow-hidden py-20 px-4 pb-16 sm:py-32 sm:px-6 sm:pb-24">
       <div className="absolute top-0 left-0 right-0 flex justify-center pointer-events-none z-[6] select-none">
-        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-black whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
+        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-foreground whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
           SKILLS
         </span>
       </div>

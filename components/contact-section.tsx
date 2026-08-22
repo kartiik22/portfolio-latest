@@ -56,7 +56,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="relative z-20 overflow-hidden bg-background py-32 px-6">
       <div className="absolute top-0 left-0 right-0 flex justify-center pointer-events-none z-[6] select-none">
-        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-black whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
+        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-foreground whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
           CONTACT
         </span>
       </div>
@@ -73,7 +73,7 @@ export function ContactSection() {
             href="#"
             target="_blank"
             rel="noreferrer"
-            className="flex flex-col items-center gap-3 text-black transition-opacity hover:opacity-70"
+            className="flex flex-col items-center gap-3 text-foreground transition-opacity hover:opacity-70"
           >
             <GitHubIcon className="h-12 w-12 sm:h-14 sm:w-14" />
             <span className="text-xs uppercase tracking-wider text-muted-foreground">GitHub</span>
@@ -82,7 +82,7 @@ export function ContactSection() {
             href="#"
             target="_blank"
             rel="noreferrer"
-            className="flex flex-col items-center gap-3 text-black transition-opacity hover:opacity-70"
+            className="flex flex-col items-center gap-3 text-foreground transition-opacity hover:opacity-70"
           >
             <LinkedInIcon className="h-12 w-12 sm:h-14 sm:w-14" />
             <span className="text-xs uppercase tracking-wider text-muted-foreground">LinkedIn</span>
@@ -91,7 +91,7 @@ export function ContactSection() {
             href="/resume.pdf"
             target="_blank"
             rel="noreferrer"
-            className="flex flex-col items-center gap-3 text-black transition-opacity hover:opacity-70"
+            className="flex flex-col items-center gap-3 text-foreground transition-opacity hover:opacity-70"
           >
             <ResumeIcon className="h-12 w-12 sm:h-14 sm:w-14" />
             <span className="text-xs uppercase tracking-wider text-muted-foreground">Resume</span>

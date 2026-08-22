@@ -1,10 +1,17 @@
 "use client"
 import { useEffect, useState } from "react"
+import { useTheme } from "next-themes"
 import { AnimatedText } from "./animated-text"
 
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
+  const [mounted, setMounted] = useState(false)
+  const { resolvedTheme } = useTheme()
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -50,6 +57,7 @@ export function HeroSection() {
   const scale = 1 - easeOutQuad(scrollProgress) * 0.15
   const borderRadius = easeOutCubic(scrollProgress) * 48
   const heightVh = 100 - easeOutQuad(scrollProgress) * 37.5
+  const isDark = mounted && resolvedTheme === "dark"
 
   return (
     <section className="pt-32 pb-12 px-6 min-h-screen flex items-center relative overflow-hidden">
@@ -67,7 +75,12 @@ export function HeroSection() {
             loop
             muted
             playsInline
-            className="w-full h-full object-cover invert"
+            className="h-full w-full object-cover"
+            style={{
+              filter: isDark
+                ? "invert(1) hue-rotate(180deg) brightness(0.42) contrast(1.15)"
+                : "invert(1)",
+            }}
             src="/20260510-1_2026_05_10_02_30_07.mov"
           />
         </div>
@@ -92,8 +105,8 @@ export function HeroSection() {
                 text={"Hi, I am Kartik\nFull-Stack GenAI Engineer"}
                 delay={0.12}
                 lineClassNames={[
-                  "font-bold text-center text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl leading-[1.08] tracking-tight font-serif text-black",
-                  "font-semibold text-center whitespace-nowrap text-lg sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-snug tracking-tight font-serif text-black/90",
+                  "font-bold text-center text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl leading-[1.08] tracking-tight font-serif text-foreground",
+                  "font-semibold text-center whitespace-nowrap text-lg sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-snug tracking-tight font-serif text-foreground/90",
                 ]}
               />
             </h1>

@@ -56,9 +56,54 @@
   --sidebar-ring: 183 65% 35%;
 }
 
+.dark {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+
+  --accent-light: 183 65% 45%;
+  --accent: 183 55% 42%;
+  --accent-dark: 183 65% 35%;
+  --accent-foreground: 0 0% 98%;
+
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --accent-subtle: 183 20% 14%;
+
+  --card: 240 10% 5.5%;
+  --card-foreground: 0 0% 98%;
+  --popover: 240 10% 5.5%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 240 5.9% 10%;
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 98%;
+  --input: 240 3.7% 15.9%;
+  --ring: 183 55% 42%;
+
+  --chart-1: 183 55% 42%;
+  --chart-2: 183 45% 52%;
+  --chart-3: 0 0% 98%;
+  --chart-4: 240 5% 64.9%;
+  --chart-5: 183 35% 38%;
+
+  --sidebar: 240 10% 3.9%;
+  --sidebar-foreground: 0 0% 98%;
+  --sidebar-primary: 0 0% 98%;
+  --sidebar-primary-foreground: 240 5.9% 10%;
+  --sidebar-accent: 240 3.7% 15.9%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-border: 240 3.7% 15.9%;
+  --sidebar-ring: 183 55% 42%;
+  color-scheme: dark;
+}
+
 html {
   scroll-behavior: smooth;
   background-color: hsl(var(--background));
+  color-scheme: light;
 }
 
 @theme inline {

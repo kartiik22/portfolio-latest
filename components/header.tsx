@@ -3,6 +3,7 @@
 import type React from "react"
 import { useState } from "react"
 import { Menu, X, ArrowUpRight, ArrowRight } from "lucide-react"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -22,7 +23,6 @@ function LinkedInIcon({ className }: { className?: string }) {
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
-  const isScrolled = true
 
   const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault()
@@ -51,21 +51,15 @@ export function Header() {
   }
 
   const navLinkClass =
-    "text-base font-medium tracking-wide text-zinc-800 transition-colors cursor-pointer hover:text-black"
+    "text-base font-medium tracking-wide text-foreground/80 transition-colors cursor-pointer hover:text-foreground"
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "px-4 pt-4" : ""}`}>
-      <div
-        className={`max-w-7xl mx-auto transition-all duration-300 rounded-2xl ${
-          isScrolled
-            ? "bg-background/95 backdrop-blur-xl border border-border px-6 py-3"
-            : "bg-background/90 backdrop-blur-md px-6 py-5"
-        }`}
-      >
+    <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-4 transition-all duration-300">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-border bg-background/95 px-6 py-3 backdrop-blur-xl transition-all duration-300">
         <div className="flex items-center justify-between">
-          <a href="#" onClick={handleLogoClick} className="flex items-center gap-2 cursor-pointer">
+          <a href="#" onClick={handleLogoClick} className="flex cursor-pointer items-center gap-2">
             <svg
-              className={`w-6 h-6 transition-colors duration-300 ${isScrolled ? "text-black" : "text-foreground"}`}
+              className="h-6 w-6 text-foreground"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -74,14 +68,10 @@ export function Header() {
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
               <polyline points="9 22 9 12 15 12 15 22" />
             </svg>
-            <span
-              className={`text-lg font-medium tracking-tight transition-colors duration-300 ${isScrolled ? "text-black" : "text-foreground"}`}
-            >
-              Kartik
-            </span>
+            <span className="text-lg font-medium tracking-tight text-foreground">Kartik</span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-7">
+          <nav className="hidden items-center gap-7 md:flex">
             <a href="#" onClick={handleLogoClick} className={navLinkClass}>
               Home
             </a>
@@ -100,12 +90,13 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <a
               href="#"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="flex h-9 w-9 items-center justify-center text-black transition-opacity hover:opacity-70"
+              className="flex h-9 w-9 items-center justify-center text-foreground transition-opacity hover:opacity-70"
             >
               <GitHubIcon className="h-5 w-5" />
             </a>
@@ -114,58 +105,39 @@ export function Header() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="flex h-9 w-9 items-center justify-center text-black transition-opacity hover:opacity-70"
+              className="flex h-9 w-9 items-center justify-center text-foreground transition-opacity hover:opacity-70"
             >
               <LinkedInIcon className="h-5 w-5" />
             </a>
-            <div className="hidden md:flex items-center gap-1">
-            <button
-              className={`relative flex items-center gap-0 border rounded-full pl-5 pr-1 py-1 transition-all duration-300 group overflow-hidden ${
-                isScrolled ? "border-zinc-300" : "border-border"
-              }`}
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="relative hidden items-center overflow-hidden rounded-full border border-border py-1 pl-5 pr-1 transition-all duration-300 group md:flex"
             >
-              <span
-                className={`absolute inset-0 rounded-full scale-x-0 origin-right group-hover:scale-x-100 transition-transform duration-300 ${
-                  isScrolled ? "bg-black" : "bg-foreground"
-                }`}
-              />
-              <span
-                className={`text-sm pr-3 relative z-10 transition-colors duration-300 ${
-                  isScrolled ? "text-black group-hover:text-white" : "text-foreground group-hover:text-background"
-                }`}
-              >
-                Résumé
+              <span className="absolute inset-0 origin-right scale-x-0 rounded-full bg-foreground transition-transform duration-300 group-hover:scale-x-100" />
+              <span className="relative z-10 pr-3 text-sm text-foreground transition-colors duration-300 group-hover:text-background">
+                Resume
               </span>
-              <span className="w-8 h-8 rounded-full flex items-center justify-center relative z-10">
-                <ArrowRight
-                  className={`w-4 h-4 group-hover:opacity-0 absolute transition-opacity duration-300 ${
-                    isScrolled ? "text-black" : "text-foreground"
-                  }`}
-                />
-                <ArrowUpRight
-                  className={`w-4 h-4 opacity-0 group-hover:opacity-100 transition-all duration-300 ${
-                    isScrolled ? "text-black group-hover:text-white" : "text-foreground group-hover:text-background"
-                  }`}
-                />
+              <span className="relative z-10 flex h-8 w-8 items-center justify-center">
+                <ArrowRight className="absolute h-4 w-4 text-foreground transition-opacity duration-300 group-hover:opacity-0" />
+                <ArrowUpRight className="h-4 w-4 text-foreground opacity-0 transition-all duration-300 group-hover:text-background group-hover:opacity-100" />
               </span>
-            </button>
-            </div>
+            </a>
 
             <button
-            className={`md:hidden transition-colors duration-300 ${isScrolled ? "text-black" : "text-foreground"}`}
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+              type="button"
+              className="text-foreground md:hidden"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
           </div>
         </div>
 
-        {isOpen && (
-          <nav
-            className={`md:hidden mt-6 pb-6 flex flex-col gap-4 border-t pt-6 ${
-              isScrolled ? "border-zinc-200" : "border-border"
-            }`}
-          >
+        {isOpen ? (
+          <nav className="mt-6 flex flex-col gap-4 border-t border-border pb-6 pt-6 md:hidden">
             <a href="#" onClick={handleLogoClick} className={navLinkClass}>
               Home
             </a>
@@ -181,64 +153,8 @@ export function Header() {
             <a href="#contact" onClick={(e) => handleSmoothScroll(e, "contact")} className={navLinkClass}>
               Contact
             </a>
-            <div
-              className={`flex items-center gap-3 mt-4 pt-4 border-t ${isScrolled ? "border-zinc-200" : "border-border"}`}
-            >
-              <a
-                href="#"
-                target="_blank"
-                rel="noreferrer"
-                className={`flex items-center gap-2 ${isScrolled ? "text-black" : "text-foreground"}`}
-              >
-                <GitHubIcon className="h-4 w-4" />
-                GitHub
-              </a>
-              <a
-                href="#"
-                target="_blank"
-                rel="noreferrer"
-                className={`flex items-center gap-2 ${isScrolled ? "text-black" : "text-foreground"}`}
-              >
-                <LinkedInIcon className="h-4 w-4" />
-                LinkedIn
-              </a>
-            </div>
-            <div
-              className={`flex flex-col gap-3 mt-4 pt-4 border-t ${isScrolled ? "border-zinc-200" : "border-border"}`}
-            >
-              <button
-                className={`relative flex items-center gap-0 border rounded-full pl-5 pr-1 py-1 w-fit transition-all duration-300 group overflow-hidden ${
-                  isScrolled ? "border-zinc-300" : "border-border"
-                }`}
-              >
-                <span
-                  className={`absolute inset-0 rounded-full scale-x-0 origin-right group-hover:scale-x-100 transition-transform duration-300 ${
-                    isScrolled ? "bg-black" : "bg-foreground"
-                  }`}
-                />
-                <span
-                  className={`text-sm pr-3 relative z-10 transition-colors duration-300 ${
-                    isScrolled ? "text-black group-hover:text-white" : "text-foreground group-hover:text-background"
-                  }`}
-                >
-                  Résumé
-                </span>
-                <span className="w-8 h-8 rounded-full flex items-center justify-center relative z-10">
-                  <ArrowRight
-                    className={`w-4 h-4 group-hover:opacity-0 absolute transition-opacity duration-300 ${
-                      isScrolled ? "text-black" : "text-foreground"
-                    }`}
-                  />
-                  <ArrowUpRight
-                    className={`w-4 h-4 opacity-0 group-hover:opacity-100 transition-all duration-300 ${
-                      isScrolled ? "text-black group-hover:text-white" : "text-foreground group-hover:text-background"
-                    }`}
-                  />
-                </span>
-              </button>
-            </div>
           </nav>
-        )}
+        ) : null}
       </div>
     </header>
   )

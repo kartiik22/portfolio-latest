@@ -63,7 +63,7 @@ export function ServicesSection() {
   return (
     <section id="how-it-works" className="py-32 px-6 pb-24 relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 flex justify-center pointer-events-none z-[6] select-none">
-        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-black whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
+        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-foreground whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
           ABOUT
         </span>
       </div>
@@ -97,7 +97,7 @@ export function ServicesSection() {
           {services.map((service, index) => (
             <div
               key={service.title}
-              className="group p-8 rounded-3xl hover:bg-zinc-50 transition-colors duration-300 text-center"
+              className="group p-8 rounded-3xl hover:bg-muted transition-colors duration-300 text-center"
             >
               <div className="mb-6 flex justify-center">
                 <AnimatedIcon Icon={service.icon} />

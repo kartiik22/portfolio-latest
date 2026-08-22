@@ -36,7 +36,7 @@ export function PricingSection() {
   return (
     <section id="pricing" className="relative overflow-hidden py-32 px-6">
       <div className="absolute top-0 left-0 right-0 flex justify-center pointer-events-none z-[6] select-none">
-        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-black whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
+        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-foreground whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
           PROJECTS
         </span>
       </div>
@@ -46,7 +46,7 @@ export function PricingSection() {
           {projects.map((project) => (
             <article
               key={project.title}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-colors duration-300 hover:bg-zinc-50"
+              className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-colors duration-300 hover:bg-muted"
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
                 <img

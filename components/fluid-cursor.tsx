@@ -1,17 +1,12 @@
 "use client"
 
 import { useEffect, useLayoutEffect, useState } from "react"
-import { useTheme } from "next-themes"
 
 import fluidCursor from "@/hooks/useFluidCursor"
 
 export default function FluidCursor() {
-  const { resolvedTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const [shouldRender, setShouldRender] = useState(false)
-
-  /** Show unless theme explicitly resolved to dark (ignore stale storage during first paint). */
-  const isLight = resolvedTheme !== "dark"
 
   useEffect(() => {
     setMounted(true)
@@ -41,7 +36,7 @@ export default function FluidCursor() {
   }, [])
 
   useLayoutEffect(() => {
-    if (!mounted || !shouldRender || !isLight) return
+    if (!mounted || !shouldRender) return
 
     let cancelled = false
     let rafId = 0
@@ -68,9 +63,9 @@ export default function FluidCursor() {
       cancelled = true
       cancelAnimationFrame(rafId)
     }
-  }, [mounted, shouldRender, isLight])
+  }, [mounted, shouldRender])
 
-  if (!mounted || !shouldRender || !isLight) return null
+  if (!mounted || !shouldRender) return null
 
   return (
     <div
