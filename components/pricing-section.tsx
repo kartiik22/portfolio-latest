@@ -4,31 +4,31 @@ import { ExternalLink, Github } from "lucide-react"
 
 const projects = [
   {
-    title: "Inter NIT Scoreboard",
+    title: "SmashICSE",
     description:
-      "A real-time platform built for the All India Inter-NIT Sports Event, showcasing live scores, points tables, and embedded YouTube live streams. The portal successfully handled 5K+ visitors, 10K+ total page views, and over 30K+ requests during the event.",
-    stack: ["MERN", "Google Sheet", "Redis", "Vercel"],
-    image: "/images/projects/scoreboard.jpg",
-    github: "#",
-    live: "#",
+      "MERN EdTech platform for ICSE Class 11–12 with role-based UAM for students, teachers, and admins. Includes Razorpay payments, full-stack learning resources, and Socket.IO for live student–teacher communication.",
+    stack: ["MERN", "Razorpay", "Socket.IO", "UAM"],
+    image: "/Projects/Smashicse.png",
+    github: "https://github.com/kartiik22/SmashICSE-EdTech-Platform",
+    live: "https://smashicse-edtech-platform-1.onrender.com/",
   },
   {
-    title: "CyberShield",
+    title: "MovieMint",
     description:
-      "1st-place finisher @ Google Developers Club Ranchi hackathon. Drop any website URL and get an instant security score (0-10) plus a detailed vulnerability report. Stack: Python (Flask) scanner + React dashboard.",
-    stack: ["Python", "Flask", "React", "OWASP ZAP", "Chart.js"],
-    image: "/images/projects/cybershield.jpg",
-    github: "#",
-    live: "#",
+      "Subscription MERN streaming app with Cloudinary media, secure auth, and a 30-day premium plan. A personal RAG assistant acts as customer care for content and account questions.",
+    stack: ["MERN", "Cloudinary", "RAG", "Subscriptions"],
+    image: "/Projects/Moviemint.png",
+    github: "https://github.com/kartiik22/Moviemint",
+    live: "https://net-2-bove.onrender.com/",
   },
   {
-    title: "Real-time Face Fatigue Detection",
+    title: "MovieMania",
     description:
-      "A computer vision-based system that detects driver/user fatigue in real-time using facial landmark analysis.",
-    stack: ["Python", "OpenCV", "MediaPipe"],
-    image: "/images/projects/fatigue.jpg",
-    github: "#",
-    live: "#",
+      "React movies app with Postgres-backed ratings and sorting so users can search, rate, and surface the best titles. Built for a responsive, state-managed browsing experience.",
+    stack: ["React", "Postgres", "State management"],
+    image: "/Projects/Moviemania.png",
+    github: "https://github.com/kartiik22/MovieMania",
+    live: "https://moviemania-beta.vercel.app/",
   },
 ]
 
