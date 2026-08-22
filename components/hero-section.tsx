@@ -76,11 +76,7 @@ export function HeroSection() {
             muted
             playsInline
             className="h-full w-full object-cover"
-            style={{
-              filter: isDark
-                ? "invert(1) hue-rotate(180deg) brightness(0.42) contrast(1.15)"
-                : "invert(1)",
-            }}
+            style={{ filter: isDark ? "none" : "invert(1)" }}
             src="/20260510-1_2026_05_10_02_30_07.mov"
           />
         </div>

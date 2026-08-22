@@ -26,10 +26,10 @@ export default function RootLayout({
       <body className={`font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
+          defaultTheme="system"
+          enableSystem
           disableTransitionOnChange
-          storageKey="kartik-portfolio-ui-theme"
+          storageKey="kartik-portfolio-ui-theme-v2"
         >
           {children}
           <Analytics />
