@@ -4,13 +4,13 @@ import { ExternalLink, Github } from "lucide-react"
 
 const projects = [
   {
-    title: "SmashICSE",
+    title: "AnswerOs",
     description:
-      "MERN EdTech platform for ICSE Class 11–12 with role-based UAM for students, teachers, and admins. Includes Razorpay payments, full-stack learning resources, and Socket.IO for live student–teacher communication.",
-    stack: ["MERN", "Razorpay", "Socket.IO", "UAM"],
-    image: "/Projects/Smashicse.png",
-    github: "https://github.com/kartiik22/SmashICSE-EdTech-Platform",
-    live: "https://smashicse-edtech-platform-1.onrender.com/",
+      "AI Customer Support RAG system designed for intelligent query resolution and retrieval. Built with high-throughput event streaming, vector similarity search, and containerized deployment.",
+    stack: ["MERN", "Docker", "Kafka", "Pinecone", "Cloudinary"],
+    image: "/Projects/Answeros.png",
+    github: "https://github.com/kartiik22/AnswerOS",
+    live: "https://answeros.vercel.app/login",
   },
   {
     title: "MovieMint",
@@ -22,13 +22,13 @@ const projects = [
     live: "https://net-2-bove.onrender.com/",
   },
   {
-    title: "MovieMania",
+    title: "SmashICSE",
     description:
-      "React movies app with Postgres-backed ratings and sorting so users can search, rate, and surface the best titles. Built for a responsive, state-managed browsing experience.",
-    stack: ["React", "Postgres", "State management"],
-    image: "/Projects/Moviemania.png",
-    github: "https://github.com/kartiik22/MovieMania",
-    live: "https://moviemania-beta.vercel.app/",
+      "MERN EdTech platform for ICSE Class 11–12 with role-based UAM for students, teachers, and admins. Includes Razorpay payments, full-stack learning resources, and Socket.IO for live student–teacher communication.",
+    stack: ["MERN", "Razorpay", "Socket.IO", "UAM"],
+    image: "/Projects/Smashicse.png",
+    github: "https://github.com/kartiik22/SmashICSE-EdTech-Platform",
+    live: "https://smashicse-edtech-platform-1.onrender.com/",
   },
 ]
 
@@ -56,40 +56,44 @@ export function PricingSection() {
                 />
               </div>
               <div className="flex flex-1 flex-col p-8">
-              <div className="mb-6 flex items-start justify-between gap-3">
-                <h3 className="text-xl font-medium text-foreground">{project.title}</h3>
-                <div className="flex shrink-0 items-center gap-2">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${project.title} GitHub`}
-                    className="rounded-full border border-border p-2 text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    <Github className="h-4 w-4" />
-                  </a>
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${project.title} live site`}
-                    className="rounded-full border border-border p-2 text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
+                <div className="mb-6 flex items-start justify-between gap-3">
+                  <h3 className="text-xl font-medium text-foreground">{project.title}</h3>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${project.title} GitHub`}
+                        className="rounded-full border border-border p-2 text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        <Github className="h-4 w-4" />
+                      </a>
+                    )}
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${project.title} live site`}
+                        className="rounded-full border border-border p-2 text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-              <p className="mb-6 flex-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
-              <div className="flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-border bg-muted/60 px-3 py-1 text-[11px] uppercase tracking-wider text-muted-foreground"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+                <p className="mb-6 flex-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-border bg-muted/60 px-3 py-1 text-[11px] uppercase tracking-wider text-muted-foreground"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
             </article>
           ))}
