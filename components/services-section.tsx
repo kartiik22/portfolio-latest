@@ -63,7 +63,7 @@ export function ServicesSection() {
   return (
     <section id="how-it-works" className="py-32 px-6 pb-24 relative overflow-hidden">
       <div className="pointer-events-none absolute top-0 left-0 right-0 z-[45] flex justify-center select-none">
-        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-foreground whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
+        <span className="font-bold text-center text-[14.5vw] sm:text-[13vw] md:text-[12vw] lg:text-[10.5vw] xl:text-[8.9vw] leading-none tracking-tighter text-foreground whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
           ABOUT
         </span>
       </div>

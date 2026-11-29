@@ -4,6 +4,7 @@ import type React from "react"
 import { useState } from "react"
 import { Menu, X, ArrowUpRight, ArrowRight } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { Logo } from "@/components/logo"
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -29,7 +30,8 @@ export function Header() {
     const element = document.getElementById(targetId)
 
     if (element) {
-      const headerOffset = 100
+      // Offset so the backdrop section title sits neatly in view below the navbar
+      const headerOffset = 16
       const elementPosition = element.getBoundingClientRect().top + window.scrollY
       const offsetPosition = elementPosition - headerOffset
 
@@ -54,20 +56,16 @@ export function Header() {
     "text-base font-medium tracking-wide text-foreground/80 transition-colors cursor-pointer hover:text-foreground"
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-4 transition-all duration-300">
-      <div className="mx-auto max-w-7xl rounded-2xl border border-border bg-background/95 px-6 py-3 backdrop-blur-xl transition-all duration-300">
+    <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-2 transition-all duration-300">
+      {/* Blurred fade mask for the space above and behind the navbar */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background/90 via-background/60 to-transparent backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
+        aria-hidden
+      />
+      <div className="relative z-10 mx-auto max-w-7xl rounded-2xl border border-border bg-background/95 px-6 py-3 backdrop-blur-xl transition-all duration-300">
         <div className="flex items-center justify-between">
-          <a href="#" onClick={handleLogoClick} className="flex cursor-pointer items-center gap-2">
-            <svg
-              className="h-6 w-6 text-foreground"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-              <polyline points="9 22 9 12 15 12 15 22" />
-            </svg>
+          <a href="#" onClick={handleLogoClick} className="flex cursor-pointer items-center gap-2.5">
+            <Logo className="h-7 w-7 text-foreground transition-transform duration-300 hover:scale-105" />
             <span className="text-lg font-medium tracking-tight text-foreground">Kartik</span>
           </a>
 
@@ -110,9 +108,8 @@ export function Header() {
               <LinkedInIcon className="h-5 w-5" />
             </a>
             <a
-              href="https://drive.google.com/file/d/1_2lkFnUDnCtj99ta6lpfkLbKC0vc3Njv/view?usp=drive_link"
-              target="_blank"
-              rel="noreferrer"
+              href="/resume/CV_Kartik_2026.pdf"
+              download="CV_Kartik_2026.pdf"
               className="relative hidden items-center overflow-hidden rounded-full border border-border py-1 pl-5 pr-1 transition-all duration-300 group md:flex"
             >
               <span className="absolute inset-0 origin-right scale-x-0 rounded-full bg-foreground transition-transform duration-300 group-hover:scale-x-100" />

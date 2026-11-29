@@ -57,11 +57,17 @@ export function HeroSection() {
   const scale = 1 - easeOutQuad(scrollProgress) * 0.15
   const borderRadius = easeOutCubic(scrollProgress) * 48
   const heightVh = 100 - easeOutQuad(scrollProgress) * 37.5
+  // Calculate height reduction as phone scales from 1.0 down to 0.85
+  // On desktop (~351px width, ~710px height), max height delta is ~105px -> pull up ~45px
+  // On mobile (~234px width, ~470px height), max height delta is ~70px -> pull up ~20px
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 768
+  const maxPullUp = isMobile ? 24 : 48
+  const pullUpMargin = -easeOutQuad(scrollProgress) * maxPullUp
   const isDark = mounted && resolvedTheme === "dark"
 
   return (
-    <section className="pt-32 pb-12 px-6 min-h-screen flex items-center relative overflow-hidden">
-      <div className="absolute inset-0 top-0 z-0">
+    <section className="pt-32 pb-6 sm:pb-8 px-6 min-h-screen flex items-center relative">
+      <div className="absolute inset-0 top-0 z-0 overflow-hidden">
         <div
           className="w-full will-change-transform overflow-hidden"
           style={{
@@ -110,13 +116,26 @@ export function HeroSection() {
         </div>
 
         <div className="flex flex-col items-center justify-center gap-8">
-          <div className="relative">
+          <div
+            className="relative will-change-[margin-bottom]"
+            style={{
+              marginBottom: `${pullUpMargin}px`,
+            }}
+          >
             <div
               className={`relative w-[234px] md:w-[281px] lg:w-[351px] will-change-transform transition-all duration-[1500ms] ease-out delay-500 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[400px]"
               }`}
             >
-              <img src="/images/iphone-frame.png" alt="Portfolio app preview" className="relative z-[45] h-auto w-full" />
+              <div
+                className="w-full will-change-transform"
+                style={{
+                  transform: `scale(${scale})`,
+                  transformOrigin: "center top",
+                }}
+              >
+                <img src="/images/iphone-frame.png" alt="Portfolio app preview" className="relative z-[45] h-auto w-full" />
+              </div>
             </div>
           </div>
         </div>

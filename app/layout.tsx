@@ -14,6 +14,12 @@ export const metadata: Metadata = {
   description:
     "Personal portfolio — full-stack development with MongoDB, Express, React, Node, and modern TypeScript tooling.",
   authors: [{ name: "Kartik" }],
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/icon.svg",
+  },
 }
 
 export default function RootLayout({

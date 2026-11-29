@@ -1,4 +1,5 @@
 import { FluidCursorLoader } from "@/components/fluid-cursor-loader"
+import { FancyCursor } from "@/components/fancy-cursor"
 import { Header } from "@/components/header"
 import { HeroSection } from "@/components/hero-section"
 import { StatsSection } from "@/components/stats-section"
@@ -16,6 +17,7 @@ export default function Home() {
         aria-hidden
       />
       <FluidCursorLoader />
+      <FancyCursor />
       <Header />
       <HeroSection />
       <StatsSection />

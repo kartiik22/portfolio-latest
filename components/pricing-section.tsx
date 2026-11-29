@@ -2,6 +2,19 @@
 
 import { ExternalLink, Github } from "lucide-react"
 
+const STACK_ICONS: Record<string, string> = {
+  MERN: "/icons/mern.svg",
+  Docker: "/icons/docker.svg",
+  Kafka: "/icons/kafka.svg",
+  Pinecone: "/icons/pinecone.svg",
+  Cloudinary: "/icons/cloudinary.svg",
+  Razorpay: "/icons/razorpay.svg",
+  "Socket.IO": "/icons/socketdotio.svg",
+  RAG: "/icons/rag.svg",
+  Subscriptions: "/icons/redis.svg",
+  UAM: "/icons/postgresql.svg",
+}
+
 const projects = [
   {
     title: "AnswerOs",
@@ -36,7 +49,7 @@ export function PricingSection() {
   return (
     <section id="pricing" className="relative overflow-hidden py-32 px-6">
       <div className="pointer-events-none absolute top-0 left-0 right-0 z-[45] flex justify-center select-none">
-        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[15vw] lg:text-[13vw] xl:text-[11vw] leading-none tracking-tighter text-foreground whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
+        <span className="font-bold text-center text-[14.5vw] sm:text-[13vw] md:text-[12vw] lg:text-[10.5vw] xl:text-[8.9vw] leading-none tracking-tighter text-foreground whitespace-nowrap md:-translate-y-1 lg:-translate-y-2">
           PROJECTS
         </span>
       </div>
@@ -88,8 +101,17 @@ export function PricingSection() {
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-border bg-muted/60 px-3 py-1 text-[11px] uppercase tracking-wider text-muted-foreground"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-[11px] uppercase tracking-wider text-muted-foreground"
                     >
+                      {STACK_ICONS[tech] ? (
+                        <img
+                          src={STACK_ICONS[tech]}
+                          alt=""
+                          width={14}
+                          height={14}
+                          className="h-3.5 w-3.5 shrink-0 object-contain dark:invert"
+                        />
+                      ) : null}
                       {tech}
                     </span>
                   ))}
