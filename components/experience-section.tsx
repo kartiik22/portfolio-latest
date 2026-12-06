@@ -156,8 +156,8 @@ export function ExperienceSection() {
                       <motion.span
                         key={tech}
                         animate={{
-                          y: [0, -3, 0],
-                          x: [0, index % 2 === 0 ? 2 : -2, 0],
+                          y: [0, -4, 0],
+                          x: [0, index % 2 === 0 ? 2.5 : -2.5, 0],
                         }}
                         transition={{
                           duration: 3.5 + (index % 3) * 0.5,
@@ -165,7 +165,7 @@ export function ExperienceSection() {
                           ease: "easeInOut",
                           delay: index * 0.15,
                         }}
-                        className="px-3 py-1 text-xs font-medium rounded-md bg-white text-black border border-black/10 shadow-sm"
+                        className="inline-block px-3 py-1 text-xs font-medium rounded-md bg-white text-black border border-black/10 shadow-sm"
                       >
                         {tech}
                       </motion.span>
