@@ -3,11 +3,13 @@ import { FancyCursor } from "@/components/fancy-cursor"
 import { Header } from "@/components/header"
 import { HeroSection } from "@/components/hero-section"
 import { StatsSection } from "@/components/stats-section"
-import { ServicesSection } from "@/components/services-section"
+import { ExperienceSection } from "@/components/experience-section"
 import { SkillsSection } from "@/components/skills-section"
 import { PricingSection } from "@/components/pricing-section"
+import { ServicesSection } from "@/components/services-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
+import { SectionIndex } from "@/components/section-index"
 
 export default function Home() {
   return (
@@ -19,11 +21,13 @@ export default function Home() {
       <FluidCursorLoader />
       <FancyCursor />
       <Header />
+      <SectionIndex />
       <HeroSection />
       <StatsSection />
-      <ServicesSection />
       <SkillsSection />
+      <ExperienceSection />
       <PricingSection />
+      <ServicesSection />
       <ContactSection />
       <Footer />
     </main>

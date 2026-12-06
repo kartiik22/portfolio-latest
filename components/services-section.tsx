@@ -102,7 +102,7 @@ export function ServicesSection() {
               <div className="mb-6 flex justify-center">
                 <AnimatedIcon Icon={service.icon} />
               </div>
-              <h3 className="text-xl font-medium mb-3 text-foreground">{service.title}</h3>
+              <h3 className="text-xl font-medium mb-3 bg-gradient-to-r from-blue-700 to-indigo-800 dark:from-sky-400 dark:to-indigo-400 bg-clip-text text-transparent">{service.title}</h3>
               <p className="text-muted-foreground leading-relaxed text-sm">{service.description}</p>
             </div>
           ))}
