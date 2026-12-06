@@ -31,7 +31,7 @@ export function Header() {
 
     if (element) {
       // Offset so the backdrop section title sits neatly in view below the navbar
-      const headerOffset = 16
+      const headerOffset = targetId === "skills" ? 100 : 72
       const elementPosition = element.getBoundingClientRect().top + window.scrollY
       const offsetPosition = elementPosition - headerOffset
 
@@ -73,14 +73,17 @@ export function Header() {
             <a href="#" onClick={handleLogoClick} className={navLinkClass}>
               Home
             </a>
-            <a href="#how-it-works" onClick={(e) => handleSmoothScroll(e, "how-it-works")} className={navLinkClass}>
-              About
-            </a>
             <a href="#skills" onClick={(e) => handleSmoothScroll(e, "skills")} className={navLinkClass}>
               Skills
             </a>
+            <a href="#experience" onClick={(e) => handleSmoothScroll(e, "experience")} className={navLinkClass}>
+              Experience
+            </a>
             <a href="#pricing" onClick={(e) => handleSmoothScroll(e, "pricing")} className={navLinkClass}>
               Projects
+            </a>
+            <a href="#how-it-works" onClick={(e) => handleSmoothScroll(e, "how-it-works")} className={navLinkClass}>
+              About
             </a>
             <a href="#contact" onClick={(e) => handleSmoothScroll(e, "contact")} className={navLinkClass}>
               Contact
@@ -138,14 +141,17 @@ export function Header() {
             <a href="#" onClick={handleLogoClick} className={navLinkClass}>
               Home
             </a>
-            <a href="#how-it-works" onClick={(e) => handleSmoothScroll(e, "how-it-works")} className={navLinkClass}>
-              About
-            </a>
             <a href="#skills" onClick={(e) => handleSmoothScroll(e, "skills")} className={navLinkClass}>
               Skills
             </a>
+            <a href="#experience" onClick={(e) => handleSmoothScroll(e, "experience")} className={navLinkClass}>
+              Experience
+            </a>
             <a href="#pricing" onClick={(e) => handleSmoothScroll(e, "pricing")} className={navLinkClass}>
               Projects
+            </a>
+            <a href="#how-it-works" onClick={(e) => handleSmoothScroll(e, "how-it-works")} className={navLinkClass}>
+              About
             </a>
             <a href="#contact" onClick={(e) => handleSmoothScroll(e, "contact")} className={navLinkClass}>
               Contact

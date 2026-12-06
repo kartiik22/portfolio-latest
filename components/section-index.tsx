@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { motion } from "framer-motion"
 
 const indexItems = [
   { id: "hero", label: "Me" },
@@ -47,7 +48,7 @@ export function SectionIndex() {
     }
     const el = document.getElementById(id)
     if (!el) return
-    const offset = 16
+    const offset = id === "skills" ? 100 : 72
     const top = el.getBoundingClientRect().top + window.scrollY - offset
     window.scrollTo({ top, behavior: "smooth" })
   }
@@ -55,7 +56,7 @@ export function SectionIndex() {
   return (
     <aside
       aria-label="Page Index"
-      className="hidden xl:block fixed right-10 top-1/2 -translate-y-1/2 z-40 select-none"
+      className="hidden xl:block fixed right-8 top-1/2 -translate-y-1/2 z-40 select-none rounded-2xl bg-background/20 backdrop-blur-sm px-4 py-4"
     >
       <p className="text-xs font-semibold tracking-[0.2em] uppercase text-muted-foreground/70 mb-4 pl-6">
         INDEX
@@ -64,25 +65,33 @@ export function SectionIndex() {
         {indexItems.map((item) => {
           const isActive = activeId === item.id
           return (
-            <button
+            <motion.button
               key={item.id}
               type="button"
               onClick={() => scrollToSection(item.id)}
-              className={`group flex items-center gap-3 text-left text-sm transition-colors cursor-pointer ${
+              whileHover={{ x: 4 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 400, damping: 25 }}
+              className={`group relative flex items-center gap-3 text-left text-sm transition-colors duration-200 cursor-pointer ${
                 isActive
                   ? "text-foreground font-semibold"
-                  : "text-muted-foreground/60 hover:text-muted-foreground"
+                  : "text-muted-foreground/60 hover:text-foreground"
               }`}
             >
-              <span
-                className={`inline-block h-[1.5px] transition-all duration-200 ${
-                  isActive
-                    ? "w-4 bg-foreground"
-                    : "w-4 bg-transparent group-hover:bg-muted-foreground/40"
-                }`}
-              />
+              <span className="relative flex items-center justify-end w-4 h-[1.5px]">
+                {isActive && (
+                  <motion.span
+                    layoutId="index-active-indicator"
+                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                    className="absolute inset-0 bg-foreground rounded-full"
+                  />
+                )}
+                {!isActive && (
+                  <span className="w-0 group-hover:w-3 h-[1.5px] bg-muted-foreground/60 rounded-full transition-all duration-200" />
+                )}
+              </span>
               <span>{item.label}</span>
-            </button>
+            </motion.button>
           )
         })}
       </nav>
