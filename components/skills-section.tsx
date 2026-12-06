@@ -65,7 +65,7 @@ export function SkillsSection() {
         </span>
       </div>
 
-      <div className="relative z-[45] mx-auto max-w-7xl space-y-4 sm:space-y-10 md:mt-10 lg:mt-14 xl:mt-20">
+      <div className="relative z-[45] mx-auto max-w-5xl xl:max-w-4xl space-y-4 sm:space-y-10 md:mt-10 lg:mt-14 xl:mt-20">
         <SkillMarquee items={SKILL_ROW_TOP} direction="right" speed={40} />
         <SkillMarquee items={SKILL_ROW_BOTTOM} direction="left" speed={30} />
       </div>

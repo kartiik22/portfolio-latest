@@ -56,9 +56,9 @@ export function SectionIndex() {
   return (
     <aside
       aria-label="Page Index"
-      className="hidden xl:block fixed right-8 top-1/2 -translate-y-1/2 z-40 select-none rounded-2xl bg-background/20 backdrop-blur-sm px-4 py-4"
+      className="hidden xl:block fixed right-6 top-1/2 -translate-y-1/2 z-[60] select-none rounded-2xl bg-background/40 backdrop-blur-xl px-4 py-4"
     >
-      <p className="text-xs font-semibold tracking-[0.2em] uppercase text-muted-foreground/70 mb-4 pl-6">
+      <p className="text-xs font-semibold tracking-[0.2em] uppercase text-muted-foreground/70 mb-4 pl-5">
         INDEX
       </p>
       <nav className="flex flex-col gap-3">
@@ -72,7 +72,7 @@ export function SectionIndex() {
               whileHover={{ x: 4 }}
               whileTap={{ scale: 0.96 }}
               transition={{ type: "spring", stiffness: 400, damping: 25 }}
-              className={`group relative flex items-center gap-3 text-left text-sm transition-colors duration-200 cursor-pointer ${
+              className={`group relative flex items-center gap-2 text-left text-sm transition-colors duration-200 cursor-pointer ${
                 isActive
                   ? "text-foreground font-semibold"
                   : "text-muted-foreground/60 hover:text-foreground"
